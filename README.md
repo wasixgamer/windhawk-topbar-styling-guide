@@ -28,6 +28,8 @@ After installing the mod, open its Settings tab and adjust the styles according 
   * [Target syntax](#target-syntax)
   * [Value syntax](#value-syntax)
   * [Style constants](#style-constants)
+  * [Theme modes & @Dark / @Light](#theme-modes--dark--light)
+  * [Resource variables](#resource-variables)
 * [General](#general)
   * [Bar Stylings](#bar-stylings)
 * [Task list](#task-list)
@@ -58,6 +60,8 @@ Themes are collections of styles that can be selected from the **Theme** dropdow
 | [OS27 GoldenGate](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/OS27%20GoldenGate) | [![OS27 GoldenGate](https://raw.githubusercontent.com/wasixgamer/windhawk-topbar-styling-guide/dec72b4c5382da44b83c63b74f195fc4353493c6/Themes/OS27%20GoldenGate/screenshot.png)](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/OS27%20GoldenGate) |
 | [Midnight Neon](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/Midnight%20Neon) | [![Midnight Neon](https://raw.githubusercontent.com/wasixgamer/windhawk-topbar-styling-guide/main/Themes/Midnight%20Neon/screenshot.png)](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/Midnight%20Neon) |
 | [Neon Blue](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/Neon%20Blue) | [![Neon Blue](https://raw.githubusercontent.com/wasixgamer/windhawk-topbar-styling-guide/HEAD/Themes/Neon%20Blue/screenshot.png)](https://github.com/wasixgamer/windhawk-topbar-styling-guide/tree/main/Themes/Neon%20Blue) |
+
+The **Theme** dropdown also includes **Neon Blue (Island)**, a floating-pill variant of Neon Blue (`Width=Auto`).
 
 More themes can be contributed to the mod. Contributions are welcome.
 
@@ -155,9 +159,54 @@ them under **Style constants** as `name=value` pairs, then reference them with
           - 'Background:=$GlassBlur'
 
 Constants work in every value position, including inside `<WindhawkBlur …>`,
-gradients, and XAML fragments. The OS27 GoldenGate theme uses two constants
-(`$GoldenGateBackground`, `$GoldenGateBorder`) so a single edit retunes the
-whole look.
+gradients, and XAML fragments. Style constants also support `@Dark` and `@Light`
+suffixes (for example `CardBg@Dark=#1F242B` and `CardBg@Light=#D8FFFFFF`) so a
+single theme can adapt automatically between Dark Mode and Light Mode. The OS27
+GoldenGate theme uses two constants (`$GoldenGateBackground`,
+`$GoldenGateBorder`) so a single edit retunes the whole look.
+
+### Theme modes & @Dark / @Light
+
+TopBar supports four theme modes in **TopBar Settings -> Appearance**:
+**Dark Mode**, **Light Mode**, **Follow System** (tracks Windows
+`AppsUseLightTheme`), and **Custom** (uses your custom tint, opacity, blur
+amount, blur saturation, font color, and icon color).
+
+If your theme is designed strictly for Dark Mode or Light Mode (for example
+**GreenBar**, **Midnight Neon**, or **Neon Blue**), add `RequestedTheme=Dark`
+(or `RequestedTheme=Light`) to `TopBarRoot` / `Grid#TopBarRoot` so it always
+renders with matching text, flyout chrome, and icon colors regardless of the
+user's TopBar theme mode:
+
+    controlStyles:
+      - target: Grid#TopBarRoot
+        styles:
+          - RequestedTheme=Dark
+          - 'Background:=#242231'
+          - 'IconColor=#00D6FF'
+
+### Resource variables
+
+Global settings can be overridden per theme or per mode under
+**Resource variables** (`resourceVariables`). Every key supports optional
+`@Dark` and `@Light` suffixes:
+
+    resourceVariables:
+      - variableKey: GlobalBackgroundColor@Dark
+        value: '#101418'
+      - variableKey: GlobalBackgroundColor@Light
+        value: '#F5F7FA'
+      - variableKey: GlobalTextColor@Light
+        value: '#111111'
+      - variableKey: GlobalIconColor@Light
+        value: '#1A1A1A'
+
+Supported keys: `GlobalBackgroundColor`, `GlobalBackgroundOpacity`,
+`GlobalBlurAmount`, `GlobalBlurSaturation`, `GlobalTextColor`,
+`GlobalIconColor`, `GlobalFontFamily`, `GlobalFontWeight`, `TopBarHeight`,
+`TopBarCornerRadius`, `TopBarButtonsCornerRadius`, `FlyoutsCornerRadius`,
+`FlyoutBorderBrush`, `FlyoutBorderThickness`, `FlyoutDividerColor`,
+`ActivationPillColor`, `TaskButtonWidth`, and `TaskIconSize`.
 
 ## General
 
@@ -477,22 +526,24 @@ Targets in the recycle bin button and its flyout:
 
 Targets in the resource button and its flyout:
 
-    ResourceButton
+    ResourceButton / ResourceGrid
+    ResourceCpuButton / ResourceRamButton / ResourceGpuButton / ResourceDiskButton
     ResourceFlyoutRoot
-    ResourceTabPanel
+    ResourceTabPanel / ResourceTabActivePill
     ResourceCpuTab / ResourceCpuTabIcon / ResourceCpuTabText
     ResourceRamTab / ResourceRamTabIcon / ResourceRamTabText
     ResourceGpuTab / ResourceGpuTabIcon / ResourceGpuTabText
+    ResourceDiskTab / ResourceDiskTabIcon / ResourceDiskTabText
     ResourceGraphBorder
     ResourceGraphCanvas
     ResourceContentGrid
     ResourceStatsGrid
-    InfoIsland                — the component-info card above the graph
+    InfoIsland                - the component-info card above the graph
     InfoCpuLabel / InfoCpuName
     InfoRamLabel / InfoRamName
-    InfoGpuLabel
-    GpuSelector               — the GPU ComboBox
-    StatLabel0..3 / StatValue0..3
+    InfoGpuLabel / InfoDiskLabel
+    GpuSelector / DiskSelector - the GPU and Disk ComboBoxes
+    StatLabel0..5 / StatValue0..5
 
 ## System Tray
 
@@ -532,11 +583,18 @@ For a blurred background, use the mod's built-in `WindhawkBlur` brush:
 - `BlurAmount`: Radius of blur.
 - `TintColor`: Hex color (`#AARRGGBB` or `#RRGGBB`).
 - `TintOpacity`: Overrides the alpha of `TintColor`.
+- `Saturation` (or `TintSaturation`): Color saturation from `0` (monochrome) to `2` (200%).
+- Mode-specific attributes: `Dark`, `Light`, `BlurAmount@Dark` / `BlurAmount@Light`, `TintColor@Dark` / `TintColor@Light`, `TintOpacity@Dark` / `TintOpacity@Light`, `Saturation@Dark` / `Saturation@Light` (plus `Dark*` / `Light*` aliases and `{ThemeResource ...}`).
 
 `TintColor` and `TintOpacity` are both optional. Leaving both off gives a plain
 blur with no tint overlay:
 
     Background:=<WindhawkBlur BlurAmount="18" />
+
+Mode-aware example:
+
+    Background:=<WindhawkBlur BlurAmount="30" Dark="#A6000000" Light="#99FFFFFF" />
+    Background:=<WindhawkBlur BlurAmount@Dark="60" BlurAmount@Light="40" TintColor@Dark="#000000" TintOpacity@Dark="0.65" TintColor@Light="#FFFFFF" TintOpacity@Light="0.6" Saturation@Dark="2.0" Saturation@Light="2.0" />
 
 WindhawkBlur can be used on any brush-typed property, not just `Background`:
 `Fill`, `BorderBrush`, `Stroke`, and so on. It works on the top bar, all
