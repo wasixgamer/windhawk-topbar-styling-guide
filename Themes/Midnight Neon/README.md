@@ -23,7 +23,7 @@ To import the theme styles:
 controlStyles:
   - target: TopBarRoot
     styles:
-      - Width=Auto
+      - RequestedTheme=Dark
       - 'Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#0A1628"/><GradientStop Offset="0.5" Color="#12203A"/><GradientStop Offset="1" Color="#0E1B33"/></LinearGradientBrush>'
       - 'IconColor=#8FD9F0'
       - CornerRadius=12
@@ -41,6 +41,13 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=10
       - 'IconColor=#8FD9F0'
+  - target: VirtualDesktopButton
+    styles:
+      - 'Background:=#182038'
+      - 'BorderBrush:=#556EE7F9'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
   - target: ResourceButton
     styles:
       - 'Background:=#16243A'
@@ -48,7 +55,7 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=10
       - 'IconColor=#7FE0BC'
-  - target: WeatherButton
+  - target: 'WeatherButton, WallpaperButton'
     styles:
       - 'Background:=#182038'
       - 'BorderBrush:=#44FBBF24'
@@ -69,10 +76,16 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=10
       - 'IconColor=#E8A5C8'
-  - target: MediaTransportButton
+  - target: 'MediaTransportButton, MediaPrevButton, MediaPauseButton, MediaResumeButton, MediaNextButton'
     styles:
       - 'Background:=#252540'
-      - BorderThickness=0
+      - 'BorderBrush:=#44F472B6'
+      - BorderThickness=1
+      - 'Resource:ButtonBackgroundPointerOver:=#3A3A5C'
+      - 'Resource:ButtonBackgroundPressed:=#4A4A70'
+      - 'Resource:ButtonBorderBrushPointerOver:=#66F472B6'
+      - 'Resource:ButtonBorderBrushPressed:=#88F472B6'
+      - 'Resource:ButtonBorderBrushDisabled:=#22F472B6'
       - CornerRadius=8
   - target: DisplayButton
     styles:
@@ -108,6 +121,20 @@ controlStyles:
       - 'BorderBrush:=#3334D399'
       - BorderThickness=1
       - CornerRadius=10
+  - target: TrayIconButton
+    styles:
+      - 'Background:=#16243A'
+      - 'BorderBrush:=#335C9EFA'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
+  - target: 'StackPanel#PinnedTrayPanel'
+    styles:
+      - 'Background:=#16243A'
+      - 'BorderBrush:=#335C9EFA'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
   - target: RecycleBinButton
     styles:
       - 'Background:=#1E1E38'
@@ -122,18 +149,25 @@ controlStyles:
       - BorderThickness=1
       - CornerRadius=10
       - 'IconColor=#8FD9F0'
+  - target: NotificationsButton
+    styles:
+      - 'Background:=#16243A'
+      - 'BorderBrush:=#338FD9F0'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
   - target: ClockButton
     styles:
       - 'Background:=#16243A'
       - 'BorderBrush:=#338FD9F0'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=4,4,6,4
+      - 'Margin=4,4,6,4'
   - target: ClockText
     styles:
       - 'Foreground=#B8DCEA'
       - FontSize=14
-  - target: TaskButton
+  - target: 'TaskButton, TaskOverflowButton'
     styles:
       - 'Background:=#16243A'
       - 'BorderBrush:=#2A3552'
@@ -160,6 +194,35 @@ controlStyles:
     styles:
       - 'Background:=<WindhawkBlur BlurAmount="16" TintColor="#0E1B33" TintOpacity="0.7" />'
       - CornerRadius=14
+  - target: 'ResourceCpuButton, ResourceRamButton, ResourceGpuButton, ResourceDiskButton'
+    styles:
+      - 'Background:=#16243A'
+      - 'BorderBrush:=#4434D399'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#7FE0BC'
+      - 'Margin=3,3,3,3'
+  - target: 'NetworkButton, NetworkDownloadButton, NetworkUploadButton'
+    styles:
+      - 'Background:=#182038'
+      - 'BorderBrush:=#448FD9F0'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
+      - 'Margin=5,4'
+  - target: 'SpeedTestButton, OptimizerButton'
+    styles:
+      - 'Background:=#16243A'
+      - 'BorderBrush:=#338FD9F0'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'IconColor=#8FD9F0'
+  - target: ResourceButton
+    styles:
+      - 'Background:=transparent'
+      - BorderThickness=0
+      - Padding=0
+      - Margin=0
 
 ```
 </details>

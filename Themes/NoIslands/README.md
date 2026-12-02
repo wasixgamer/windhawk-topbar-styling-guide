@@ -21,67 +21,33 @@ To import the theme styles:
 ```yaml
 
 controlStyles:
-  - target: TopBarRoot
+  - target: 'Grid#TopBarRoot'
     styles:
       - Margin=0
       - CornerRadius=0
-  - target: WeatherButton
+  - target: 'Grid#TopBarRoot > StackPanel > Button'
     styles:
-      - 'Background:=transparent'
-  - target: RecycleBinButton
+      - Background=transparent
+      - BorderBrush=transparent
+  - target: 'Grid#TopBarRoot > StackPanel > Button#ResourceButton > ContentPresenter#ContentPresenter > Grid#ResourceGrid'
     styles:
-      - 'Background:=transparent'
-  - target: SettingsButton
+      - Background=transparent
+  - target: 'Grid#TopBarRoot > StackPanel > Button#ResourceButton > ContentPresenter#ContentPresenter > Grid#ResourceGrid > Button > ContentPresenter#ContentPresenter'
     styles:
-      - 'Background:=transparent'
-  - target: StartButton
+      - Background=transparent
+      - BorderBrush=transparent
+  - target: 'Canvas > FlyoutPresenter > Grid > Border#PART_BackgroundBorder > ContentPresenter > Viewbox#TopBarScaler > Border > Grid#BarRoot > Grid#TopBarRoot > StackPanel#RightPanel > StackPanel#PinnedTrayPanel'
     styles:
-      - 'Background:=transparent'
-  - target: SearchButton
+      - Background=transparent
+      - BorderBrush=transparent
+  - target: 'Button#TaskButton'
     styles:
-      - 'Background:=transparent'
-  - target: ClockButton
-    styles:
-      - 'Background:=transparent'
-  - target: DisplayButton
-    styles:
-      - 'Background:=transparent'
-  - target: SoundButton
-    styles:
-      - 'Background:=transparent'
-  - target: WifiButton
-    styles:
-      - 'Background:=transparent'
-  - target: BluetoothButton
-    styles:
-      - 'Background:=transparent'
-  - target: BatteryButton
-    styles:
-      - 'Background:=transparent'
-  - target: ControlCenterButton
-    styles:
-      - 'Background:=transparent'
-  - target: NotificationsButton
-    styles:
-      - 'Background:=transparent'
-  - target: ResourceButton
-    styles:
-      - 'Background:=transparent'
-  - target: TrayIconButton
-    styles:
-      - 'Background:=transparent'
-  - target: TaskButton
-    styles:
-      - 'Background:=transparent'
+      - Background=transparent
+      - BorderBrush=transparent
   - target: AppTitleButton
     styles:
-      - 'Background:=transparent'
-  - target: MediaButton
-    styles:
-      - 'Background:=transparent'
-  - target: MediaTransportButton
-    styles:
-      - 'Background:=transparent'
+      - Background=transparent
+      - BorderBrush=transparent
 
 ```
 </details>

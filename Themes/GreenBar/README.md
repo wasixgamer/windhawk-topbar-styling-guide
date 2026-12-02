@@ -23,66 +23,25 @@ To import the theme styles:
 controlStyles:
   - target: TopBarRoot
     styles:
+      - RequestedTheme=Dark
       - 'Background:=#102A27'
       - 'IconColor=#7FD1C4'
-  - target: WeatherButton
+  - target: 'Grid#TopBarRoot > StackPanel > Button'
     styles:
       - 'Background:=#27403C'
-  - target: RecycleBinButton
+  - target: 'Grid#TopBarRoot > StackPanel > Button#ResourceButton > ContentPresenter#ContentPresenter > Grid#ResourceGrid'
+    styles:
+      - Background=transparent
+  - target: 'Grid#TopBarRoot > StackPanel > Button#ResourceButton > ContentPresenter#ContentPresenter > Grid#ResourceGrid > Button > ContentPresenter#ContentPresenter'
     styles:
       - 'Background:=#27403C'
-  - target: SettingsButton
+  - target: 'Canvas > FlyoutPresenter > Grid > Border#PART_BackgroundBorder > ContentPresenter > Viewbox#TopBarScaler > Border > Grid#BarRoot > Grid#TopBarRoot > StackPanel#RightPanel > StackPanel#PinnedTrayPanel'
     styles:
       - 'Background:=#27403C'
-  - target: WifiHeaderToggle
-    styles:
-      - Width=50
-  - target: BluetoothHeaderToggle
-    styles:
-      - Width=50
-  - target: StartButton
-    styles:
-      - 'Background:=#27403C'
-  - target: SearchButton
-    styles:
-      - 'Background:=#27403C'
-  - target: ClockButton
-    styles:
-      - 'Background:=#27403C'
-  - target: DisplayButton
-    styles:
-      - 'Background:=#27403C'
-  - target: SoundButton
-    styles:
-      - 'Background:=#27403C'
-  - target: WifiButton
-    styles:
-      - 'Background:=#27403C'
-  - target: BluetoothButton
-    styles:
-      - 'Background:=#27403C'
-  - target: ResourceButton
-    styles:
-      - 'Background:=#27403C'
-  - target: BatteryButton
-    styles:
-      - 'Background:=#27403C'
-  - target: ControlCenterButton
-    styles:
-      - 'Background:=#27403C'
-  - target: NotificationsButton
-    styles:
-      - 'Background:=#27403C'
-  - target: TaskButton
+  - target: 'Button#TaskButton'
     styles:
       - 'Background:=#27403C'
   - target: AppTitleButton
-    styles:
-      - 'Background:=#27403C'
-  - target: MediaButton
-    styles:
-      - 'Background:=#27403C'
-  - target: TrayIconButton
     styles:
       - 'Background:=#27403C'
   - target: MediaTransportButton

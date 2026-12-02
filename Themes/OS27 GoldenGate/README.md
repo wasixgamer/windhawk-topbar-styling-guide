@@ -30,27 +30,28 @@ controlStyles:
       - 'Background:=<WindhawkBlur BlurAmount="3" />'
       - BorderThickness=1
       - CornerRadius=14
-      - Margin=6,4,6,0
+      - 'Margin=6,3,6,3'
   - target: FlyoutPresenter
     styles:
       - CornerRadius=20
-  - target: 'FlyoutPresenter > Border#PART_BackgroundBorder'
+  - target: 'FlyoutPresenter > Grid > Border#PART_BackgroundBorder'
     styles:
       - CornerRadius=20
       - BorderThickness=1
-  - target: 'FlyoutPresenter > Border#PART_BackgroundBorder > ContentPresenter'
+  - target: 'FlyoutPresenter > Grid > Border#PART_BackgroundBorder > ContentPresenter'
     styles:
       - CornerRadius=20
   - target: MenuFlyoutPresenter
     styles:
       - CornerRadius=20
-  - target: 'MenuFlyoutPresenter > Border#PART_BackgroundBorder'
+  - target: 'MenuFlyoutPresenter > Grid > Border#PART_BackgroundBorder'
     styles:
       - CornerRadius=20
       - 'Background:=<WindhawkBlur BlurAmount="3" />'
       - BorderThickness=1
-  - target: FlyoutBlurHost
+  - target: 'FlyoutBlurHost, StartMenuBlurHost, SearchBlurHost, NotificationPopupRoot'
     styles:
+      - CornerRadius=20
       - 'Background:=<WindhawkBlur BlurAmount="3" />'
   - target: 'StartButton, SearchButton'
     styles:
@@ -58,47 +59,67 @@ controlStyles:
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=5,3,3,3
+      - 'Margin=5,3,3,3'
   - target: TaskButton
     styles:
       - 'Background:=$GoldenGateBackground'
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=3,3,3,3
-  - target: Button#AppTitleButton
+      - 'Margin=3,3,3,3'
+  - target: 'Button#AppTitleButton'
     styles:
       - 'Background:=$GoldenGateBackground'
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=3,3,3,3
-  - target: 'DisplayButton, SoundButton, WifiButton, BluetoothButton, ResourceButton, BatteryButton, WeatherButton, RecycleBinButton, SettingsButton, ControlCenterButton'
+      - 'Margin=3,3,3,3'
+  - target: 'VirtualDesktopButton, TaskOverflowButton, DisplayButton, SoundButton, WifiButton, BluetoothButton, ResourceButton, NetworkButton, SpeedTestButton, OptimizerButton, WallpaperButton, BatteryButton, WeatherButton, RecycleBinButton, SettingsButton, ControlCenterButton, TrayIconButton, NotificationsButton'
     styles:
       - 'Background:=$GoldenGateBackground'
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=3,3,3,3
+      - 'Margin=3,3,3,3'
+  - target: 'StackPanel#PinnedTrayPanel'
+    styles:
+      - 'Background:=$GoldenGateBackground'
+      - 'BorderBrush:=$GoldenGateBorder'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'Margin=3,3,3,3'
   - target: ClockButton
     styles:
       - 'Background:=$GoldenGateBackground'
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=3,3,3,3
+      - 'Margin=3,3,3,3'
   - target: MediaButton
     styles:
       - 'Background:=$GoldenGateBackground'
       - 'BorderBrush:=$GoldenGateBorder'
       - BorderThickness=1
       - CornerRadius=10
-      - Margin=3,3,3,3
-  - target: MediaTransportButton
+      - 'Margin=3,3,3,3'
+  - target: 'MediaTransportButton, MediaPrevButton, MediaPauseButton, MediaResumeButton, MediaNextButton'
     styles:
       - 'Background:=$GoldenGateBackground'
       - BorderThickness=1
       - CornerRadius=10
+  - target: 'ResourceCpuButton, ResourceRamButton, ResourceGpuButton, ResourceDiskButton, NetworkDownloadButton, NetworkUploadButton'
+    styles:
+      - 'Background:=$GoldenGateBackground'
+      - 'BorderBrush:=$GoldenGateBorder'
+      - BorderThickness=1
+      - CornerRadius=10
+      - 'Margin=3,3,3,3'
+  - target: ResourceButton
+    styles:
+      - 'Background:=transparent'
+      - BorderThickness=0
+      - Padding=0
+      - Margin=0
 
 ```
 </details>
